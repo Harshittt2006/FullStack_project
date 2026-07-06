@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeHaven | Premium Hotel Booking & Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="bi bi-houses-fill"></i>
+        <span>LuxeHaven</span>
+      </div>
+      <nav class="nav-links">
+        <button id="nav-explore" class="active"><i class="bi bi-compass"></i> Explore</button>
+        <button id="nav-bookings"><i class="bi bi-calendar-check"></i> My Bookings</button>
+        <button id="nav-admin"><i class="bi bi-sliders"></i> Admin Panel</button>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="explore-section" class="app-section active">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Find Your Perfect Premium Stay</h1>
+          <p>Discover luxurious hotels matching your style, comfort, and budget.</p>
+          <div class="search-bar-wrapper">
+            <div class="search-field">
+              <i class="bi bi-search"></i>
+              <input type="text" id="search-input" placeholder="Search by hotel name or location...">
+            </div>
+            <div class="search-field">
+              <i class="bi bi-geo-alt"></i>
+              <select id="location-select">
+                <option value="">All Cities</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Goa">Goa</option>
+                <option value="Gurgaon">Gurgaon</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Jaipur">Jaipur</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Noida">Noida</option>
+                <option value="Pune">Pune</option>
+              </select>
+            </div>
+            <button id="search-btn" class="btn-primary">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container main-layout">
+        <aside class="filters-sidebar">
+          <div class="filter-header">
+            <h3><i class="bi bi-funnel"></i> Filters</h3>
+            <button id="clear-filters" class="btn-text">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <label>Price Range (₹ / night)</label>
+            <div class="price-inputs">
+              <input type="number" id="min-price" placeholder="Min" min="0">
+              <span>to</span>
+              <input type="number" id="max-price" placeholder="Max" min="0">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Minimum Rating</label>
+            <div class="rating-selector">
+              <button class="rating-btn" data-rating="5">5 <i class="bi bi-star-fill text-warning"></i></button>
+              <button class="rating-btn" data-rating="4">4+ <i class="bi bi-star-fill text-warning"></i></button>
+              <button class="rating-btn" data-rating="3">3+ <i class="bi bi-star-fill text-warning"></i></button>
+              <button class="rating-btn" data-rating="2">2+ <i class="bi bi-star-fill text-warning"></i></button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Sort By</label>
+            <select id="sort-select">
+              <option value="">Recommended</option>
+              <option value="price">Price: Low to High</option>
+              <option value="-price">Price: High to Low</option>
+              <option value="-rating">Rating: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </aside>
+
+        <section class="results-container">
+          <div class="results-header">
+            <span id="results-count">Finding hotels...</span>
+          </div>
+
+          <div id="hotels-grid" class="hotels-grid"></div>
+
+          <div class="pagination">
+            <button id="prev-page" class="btn-secondary" disabled><i class="bi bi-chevron-left"></i> Previous</button>
+            <span id="page-num">Page 1</span>
+            <button id="next-page" class="btn-secondary">Next <i class="bi bi-chevron-right"></i></button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="bookings-section" class="app-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>My Bookings</h2>
+          <p>Manage your booked stays and dynamic digital invoices.</p>
+        </div>
+        <div id="bookings-list" class="bookings-grid"></div>
+      </div>
+    </section>
+
+    <section id="admin-section" class="app-section">
+      <div class="container">
+        <div class="section-title admin-title-bar">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p>Manage list of hotels available in the database.</p>
+          </div>
+          <button id="btn-add-hotel" class="btn-primary"><i class="bi bi-plus-lg"></i> Add New Hotel</button>
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Thumbnail</th>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Price (₹)</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-hotels-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="hotel-modal" class="modal">
+    <div class="modal-content large">
+      <button class="close-modal btn-icon"><i class="bi bi-x-lg"></i></button>
+      <div class="modal-grid">
+        <div class="modal-gallery">
+          <div class="main-image-container">
+            <img id="modal-main-img" src="" alt="Hotel">
+          </div>
+          <div id="modal-thumbnails" class="thumbnail-list"></div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-badge-row">
+            <span id="modal-location" class="badge"></span>
+            <span id="modal-rating" class="badge rating"><i class="bi bi-star-fill"></i> <span></span></span>
+          </div>
+          <h2 id="modal-name"></h2>
+          <p id="modal-description"></p>
+          <div class="amenities">
+            <h3>Amenities</h3>
+            <div class="amenity-tags">
+              <span><i class="bi bi-wifi"></i> Free High-Speed WiFi</span>
+              <span><i class="bi bi-water"></i> Swimming Pool</span>
+              <span><i class="bi bi-p-circle"></i> Valet Parking</span>
+              <span><i class="bi bi-cup-hot"></i> Complimentary Breakfast</span>
+              <span><i class="bi bi-suit-spade"></i> Fitness Center</span>
+              <span><i class="bi bi-shield-check"></i> 24/7 Security</span>
+            </div>
+          </div>
+          <div class="booking-box">
+            <div class="booking-price">
+              <span class="price-val" id="modal-price"></span>
+              <span class="price-unit">/ night</span>
+            </div>
+            <form id="booking-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="check-in">Check In</label>
+                  <input type="date" id="check-in" required>
+                </div>
+                <div class="form-group">
+                  <label for="check-out">Check Out</label>
+                  <input type="date" id="check-out" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="guests">Guests</label>
+                <select id="guests">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                </select>
+              </div>
+              <div class="booking-summary" id="booking-summary" style="display: none;">
+                <div class="summary-line">
+                  <span id="summary-days-label">₹0 x 0 nights</span>
+                  <span id="summary-base-price">₹0</span>
+                </div>
+                <div class="summary-line">
+                  <span>Resort Fees & Taxes</span>
+                  <span>₹850</span>
+                </div>
+                <hr>
+                <div class="summary-line total">
+                  <span>Total</span>
+                  <span id="summary-total-price">₹0</span>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary w-full">Book Stay</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal btn-icon"><i class="bi bi-x-lg"></i></button>
+      <h2 id="admin-modal-title">Add Hotel</h2>
+      <form id="hotel-form">
+        <input type="hidden" id="hotel-id">
+        <div class="form-group">
+          <label for="hotel-name-input">Hotel Name</label>
+          <input type="text" id="hotel-name-input" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hotel-location-input">Location</label>
+            <select id="hotel-location-input" required>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Goa">Goa</option>
+              <option value="Gurgaon">Gurgaon</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Noida">Noida</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hotel-price-input">Price per Night (₹)</label>
+            <input type="number" id="hotel-price-input" required min="100">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hotel-rating-input">Rating</label>
+            <input type="number" id="hotel-rating-input" required min="1" max="5" step="0.1" value="4.0">
+          </div>
+          <div class="form-group">
+            <label for="hotel-thumbnail-input">Thumbnail Image URL</label>
+            <input type="url" id="hotel-thumbnail-input" required placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="hotel-desc-input">Description</label>
+          <textarea id="hotel-desc-input" rows="4" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary close-modal-btn">Cancel</button>
+          <button type="submit" class="btn-primary" id="hotel-form-submit-btn">Save Hotel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="invoice-modal" class="modal">
+    <div class="modal-content invoice-card">
+      <button class="close-modal btn-icon"><i class="bi bi-x-lg"></i></button>
+      <div class="invoice-header">
+        <div class="invoice-brand">
+          <i class="bi bi-houses-fill text-primary"></i>
+          <span>LuxeHaven Invoice</span>
+        </div>
+        <div class="invoice-status">PAID</div>
+      </div>
+      <hr>
+      <div id="invoice-body"></div>
+      <div class="invoice-footer">
+        <p>Thank you for choosing LuxeHaven!</p>
+        <button class="btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Print Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
